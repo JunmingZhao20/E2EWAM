@@ -1,0 +1,39 @@
+task: robotwin
+stats_dir: stats/robotwin
+text_layer: 24
+seed: 3072
+global_batch_size: 256
+steps: 30000
+sampling:
+  anchor_stride: 8
+  segment_clips: 32
+  task_packet_clips: 4
+  block_clips: 8
+  step_stripes: 2
+  coverage: null
+preprocessing:
+  remove_idle: true
+  idle_threshold: 0.001
+  min_idle_steps: 5
+learning_rate: 0.0001
+warmup_steps: 1500
+decay_steps: 6000
+min_lr: 0.000001
+ema: 0.9999
+loss:
+  visual:
+    weight: 1.25
+    time_shift: 24.0
+    dct_weights: [1.0, 2.0, 2.0, 2.0]
+    static_mask:
+      ac_ratio_threshold: 0.02
+      mask_ratio_upper_bound: 0.3  # null removes the cap
+      non_wrist_only: true
+  action:
+    weight: 1.0
+    time_beta: [1.5, 1.0]
+    min_time: 0.001
+phase_strength: 0.3
+phase_end_step: 15000
+state_noise: 0.0
+save_every: 5000

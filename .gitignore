@@ -1,0 +1,36 @@
+/PLAN.md
+/.venv/
+/.venv-robotwin/
+/data/
+/models/
+/runs/
+/results/
+/dist/
+/build/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.safetensors
+*.pt
+*.pth
+.env
+
+# Local artifacts
+/outputs/
+/checkpoints/
+/wandb/
+*.ckpt
+*.bin
+*.log
+
+# Local environments and credentials
+/.venv-*/
+.env.*
+!.env.example
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store

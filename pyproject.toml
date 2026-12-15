@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "e2ewam"
+version = "0.1.0"
+description = "End-to-end latent world action models for robot manipulation"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    "torch==2.6.0",
+    "numpy>=1.26,<2",
+    "safetensors>=0.5,<1",
+    "tokenizers>=0.21,<0.23",
+    "ftfy>=6.3",
+]
+
+[project.optional-dependencies]
+train = [
+    "av>=14,<18",
+    "h5py>=3.10",
+    "pillow>=10",
+    "pyyaml>=6",
+    "scipy>=1.10",
+    "setuptools>=77",
+    "tfrecord>=1.14.4",
+    "torchvision==0.21.0",
+]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://e2ewam.github.io/"
+Paper = "https://arxiv.org/abs/2611.41351"
+
+[tool.setuptools.packages.find]
+include = ["e2ewam*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
