@@ -92,7 +92,7 @@ print(goals.shape)  # (16, 8)
 
 ## Fine-tuning & Evaluation
 
-Fine-tuning requires BF16-capable CUDA GPUs. Set `--nproc-per-node` to your GPU count and lower `--micro-batch-size` if GPU memory is limited.
+Fine-tuning requires BF16-capable CUDA GPUs. The reference runs use **8 GPUs on one node for LIBERO** and **16 GPUs across two nodes for RoboTwin**. If memory is limited, lower `--micro-batch-size` to `8` to keep the same global batch size through gradient accumulation. Use a single GPU only for a smoke test.
 
 To evaluate a released policy, skip fine-tuning and follow the simulator setup for your benchmark. Use `--gpus 0,1` to run on two GPUs.
 
@@ -108,9 +108,9 @@ uv sync --locked --extra train
 .venv/bin/python scripts/prepare_data.py --config configs/libero.yaml \
   --raw data/libero --text models/umt5-xxl --out data/libero_ft
 
-.venv/bin/torchrun --standalone --nproc-per-node 1 scripts/finetune.py \
+.venv/bin/torchrun --standalone --nproc-per-node 8 scripts/finetune.py \
   --config configs/libero.yaml --data data/libero_ft \
-  --pretrained models/E2EWAM-Pretrain --out runs/libero
+  --micro-batch-size 16 --pretrained models/E2EWAM-Pretrain --out runs/libero
 ```
 
 </details>
@@ -146,14 +146,24 @@ RESULTS=results/libero
 <details>
 <summary><strong>Fine-tuning</strong></summary>
 
+Run `uv sync --locked --extra train` on both nodes. Prepare the data once. Both nodes need the same raw data, prepared data and pretrained weights, and must share the `runs/robotwin` output directory.
+
 ```bash
-uv sync --locked --extra train
 .venv/bin/python scripts/prepare_data.py --config configs/robotwin.yaml \
   --raw data/robotwin --text models/umt5-xxl --out data/robotwin_ft
+```
 
-.venv/bin/torchrun --standalone --nproc-per-node 1 scripts/finetune.py \
-  --config configs/robotwin.yaml --data data/robotwin_ft \
-  --pretrained models/E2EWAM-Pretrain --out runs/robotwin
+Run the following command on **both nodes**. Use the same reachable address for node 0 and the same free port on both nodes. Set `NODE_RANK` to `0` on the first node and `1` on the second.
+
+```bash
+MASTER_ADDR=node0  # Replace with the hostname or IP address of node 0.
+MASTER_PORT=29500
+NODE_RANK=0        # Set to 1 on the second node.
+
+.venv/bin/torchrun --nnodes 2 --nproc-per-node 8 \
+  --node-rank "$NODE_RANK" --master-addr "$MASTER_ADDR" --master-port "$MASTER_PORT" \
+  scripts/finetune.py --config configs/robotwin.yaml --data data/robotwin_ft \
+  --micro-batch-size 16 --pretrained models/E2EWAM-Pretrain --out runs/robotwin
 ```
 
 </details>

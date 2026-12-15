@@ -20,15 +20,25 @@ uv sync --locked --extra train
 
 ## Fine-tuning
 
-Set `--nproc-per-node` to the number of BF16-capable CUDA GPUs to use.
+The reference run uses **one node with 8 BF16-capable CUDA GPUs**. Each GPU processes 16 samples per update for a global batch size of 128.
 
 ```bash
-.venv/bin/torchrun --standalone --nproc-per-node 1 scripts/finetune.py \
+.venv/bin/torchrun --standalone --nproc-per-node 8 scripts/finetune.py \
   --config configs/libero.yaml --data data/libero_ft \
-  --pretrained models/E2EWAM-Pretrain --out runs/libero
+  --micro-batch-size 16 --pretrained models/E2EWAM-Pretrain --out runs/libero
 ```
 
 The trained policy is saved to `runs/libero/policy`.
+
+If GPU memory is limited, set `--micro-batch-size 8` to accumulate gradients over two passes per update while keeping the global batch size unchanged.
+
+**Single-GPU smoke test only.** If the model and optimizer fit on one GPU, run one update in a separate output directory. This still requires 128 forward and backward passes.
+
+```bash
+.venv/bin/python scripts/finetune.py --config configs/libero.yaml --data data/libero_ft \
+  --pretrained models/E2EWAM-Pretrain --out runs/libero-smoke \
+  --micro-batch-size 1 --stop-after 1
+```
 
 ## Simulator Setup
 
