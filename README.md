@@ -1,15 +1,21 @@
 <h1 align="center">E2EWAM</h1>
 
 <p align="center">
-  Official repository for our paper<br>
   <strong>Elucidating the Design Space of End-to-end<br>
   Latent Representation Learning in World Action Models</strong>
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.41351"><img alt="Paper" src="https://img.shields.io/badge/Paper-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white"></a>
-  <a href="https://e2ewam.github.io/"><img alt="Project Page" src="https://img.shields.io/badge/Project%20Page-176B73?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white"></a>
-  <a href="https://huggingface.co/E2EWAM"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-202939?style=for-the-badge&amp;logo=huggingface&amp;logoColor=FFD21E"></a>
+  <a href="https://arxiv.org/abs/2611.41351"><img height="23" alt="Paper" src="https://img.shields.io/badge/Paper-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white"></a>
+  <a href="https://e2ewam.github.io/"><img height="23" alt="Project Page" src="https://img.shields.io/badge/Project%20Page-176B73?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white"></a>
+  <a href="https://huggingface.co/E2EWAM"><img height="23" alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-202939?style=for-the-badge&amp;logo=huggingface&amp;logoColor=FFD21E"></a>
+</p>
+
+https://github.com/user-attachments/assets/ee6933d8-3e36-44a0-988f-8e3cf210bc76
+
+<p align="center">
+  <em>From pixels to latent space</em>
+  &nbsp;·&nbsp; <a href="video/teaser.mp4"><strong>Full video (38 s)</strong></a>
 </p>
 
 ## Installation
